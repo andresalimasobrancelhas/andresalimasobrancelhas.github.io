@@ -513,7 +513,7 @@ em{font-style:italic}
 .credit:hover{opacity:1;color:var(--ivory)}
 .credit-mv{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;font-family:Georgia,serif;font-size:12px;letter-spacing:-.04em;padding-bottom:2px}
 .credit-mv i{font-style:italic}
-@media (max-width:980px){.foot-base{flex-direction:column;align-items:flex-start}}
+.credit-line{margin:36px 0 0;text-align:center}
 
 /* barra de agendar (celular) */
 .dock{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;min-height:58px;padding:0 7px 0 22px;border-radius:999px;background:rgba(245,240,233,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--wine);text-decoration:none;box-shadow:0 16px 40px -18px rgba(53,19,29,.55),inset 0 0 0 1px var(--line);transform:translateY(160%);transition:transform .7s var(--ease)}
