@@ -262,7 +262,7 @@ em{font-style:italic}
 .p-item{position:relative;padding:48px 0 52px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:70px 1fr;column-gap:10px;transition:opacity .6s var(--ease)}
 .p-item::before{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
 .p-item.active::before{transform:scaleX(1)}
-.p-list.has-active .p-item:not(.active){opacity:.38}
+.p-list.has-active .p-item:not(.active){opacity:.55}
 .p-item .n{padding-top:14px;font:italic 400 15px/1 var(--serif);color:var(--bronze)}
 .p-item h3{font-size:clamp(2.6rem,5vw,4.8rem);color:var(--wine);transition:transform .9s var(--ease)}
 .p-item h3 small{display:block;font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze);margin-bottom:14px}
@@ -458,7 +458,7 @@ em{font-style:italic}
 .voices-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center}
 .voices .q{grid-column:1/3;align-self:start;font:400 clamp(12rem,20vw,22rem)/.62 var(--serif);color:var(--nude);margin-top:-.04em}
 .voices-copy{position:relative}
-.voices-copy{grid-column:3/10}
+.voices-copy{grid-column:1/9}
 .voices h2{font-size:clamp(2.8rem,6.2vw,6.6rem);color:var(--wine);margin:30px 0 34px}
 .voices h2 em{color:var(--bronze)}
 .magnet-wrap{grid-column:10/13;justify-self:center}
@@ -552,6 +552,20 @@ em{font-style:italic}
 .zoom-btn{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--on-dark);transition:color .4s}
 .zoom-btn:hover{color:var(--ivory)}
 .zoom-btn svg{width:13px;height:13px}
+
+/* tablet: fotos dos procedimentos em tamanho editorial, não na largura toda */
+@media (min-width:600px) and (max-width:980px){
+  .p-thumb{width:min(100%,440px)}
+  .manifest-photo{width:42%}
+  .about-photos{width:min(100%,620px)}
+}
+/* toque confortável (44px) em celular e tablet */
+@media (pointer:coarse){
+  .link{padding:15px 0}
+  .link::after,.link::before{bottom:11px}
+  .ig-handle,.zoom-btn,.credit{min-height:44px;display:inline-flex;align-items:center}
+  .wordmark{padding:14px 0}
+}
 
 /* barra de agendar (celular) */
 .dock{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;min-height:58px;padding:0 7px 0 22px;border-radius:999px;background:rgba(245,240,233,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--wine);text-decoration:none;box-shadow:0 16px 40px -18px rgba(53,19,29,.55),inset 0 0 0 1px var(--line);transform:translateY(160%);transition:transform .7s var(--ease)}
