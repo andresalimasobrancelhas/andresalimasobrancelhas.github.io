@@ -190,7 +190,7 @@ em{font-style:italic}
   .hero-word{font-size:25.5vw}
   .hw-1{order:1;padding-left:var(--gl);margin-bottom:-.1em;z-index:1}
   .hero-photo{order:2;width:auto;height:62svh;margin:0 var(--gr) 0 var(--gl);z-index:2;left:auto;top:auto}
-  .hw-2{order:3;margin-top:-.42em;padding-right:var(--gr);bottom:auto}
+  .hw-2{order:3;margin-top:-.12em;padding-right:var(--gr);bottom:auto}
   .hero-side{order:4;width:auto;padding:30px var(--gr) 0 var(--gl);left:auto;bottom:auto}
   .hero-cta{order:5;padding:26px var(--gr) 0 var(--gl);right:auto;top:auto}
   .hero-cta .btn{width:100%}
