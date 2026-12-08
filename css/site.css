@@ -158,12 +158,13 @@ em{font-style:italic}
    ========================================================= */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
 .hero-word{position:absolute;z-index:1;left:0;right:0;font:400 clamp(7rem,19.5vw,22rem)/.8 var(--serif);letter-spacing:-.045em;color:var(--wine);white-space:nowrap;pointer-events:none}
-.hero-word span{display:inline-block;transform:translateY(100%);opacity:0;transition:transform 1.6s var(--ease),opacity 1s var(--ease)}
-.ready .hero-word span{transform:none;opacity:1}
+.hero-word>span{display:inline-block;overflow:hidden;padding:0 .04em .06em;margin:0 -.04em -.06em}
+.hero-word .ch{display:inline-block;transform:translateY(105%);transition:transform 1.5s var(--ease);transition-delay:calc(var(--base,.1s) + var(--i) * .055s)}
+.ready .hero-word .ch{transform:none}
 .hw-1{top:15vh;padding-left:var(--gl)}
-.hw-1 span{transition-delay:.15s}
+.hw-1{--base:.1s}
 .hw-2{bottom:9vh;text-align:right;padding-right:var(--gr);z-index:3;font-style:italic;color:var(--bronze)}
-.hw-2 span{transition-delay:.35s}
+.hw-2{--base:.45s}
 .hero-photo{position:absolute;z-index:2;left:50%;top:13vh;width:min(27vw,420px);height:70vh;translate:-50% 0}
 .hero-photo .frame{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.8s var(--ease-io) .05s}
 .ready .hero-photo .frame{clip-path:inset(0 0 0 0)}
@@ -201,7 +202,12 @@ em{font-style:italic}
    ========================================================= */
 .manifest{background:transparent;padding:clamp(130px,16vw,240px) 0;position:relative}
 .manifest .tag{margin-bottom:50px}
-.manifest-text{font:400 clamp(2.5rem,6.2vw,6.4rem)/1.04 var(--serif);letter-spacing:-.035em;color:var(--wine);max-width:15.5ch}
+.manifest-grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.manifest-text{grid-column:1/10;font:400 clamp(2.5rem,6vw,6.2rem)/1.04 var(--serif);letter-spacing:-.035em;color:var(--wine);max-width:15.5ch}
+.manifest-photo{grid-column:10/13;margin-bottom:.4em}
+.manifest-photo .mask{aspect-ratio:3/4.3;border-radius:999px 999px 0 0}
+.manifest-photo img{object-position:50% 34%}
+.manifest-photo figcaption{margin-top:14px;font-size:12.5px;color:var(--muted)}
 .manifest-text .w{opacity:.13;transition:opacity .5s var(--ease)}
 .manifest-text .w.on{opacity:1}
 .manifest-text em .w.on{color:var(--bronze)}
@@ -211,7 +217,9 @@ em{font-style:italic}
 .manifest-foot{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:70px}
 .manifest-foot .body{grid-column:8/12;font-size:17px}
 @media (max-width:980px){
+  .manifest-grid{display:block}
   .manifest-text{font-size:clamp(2.2rem,10vw,3.4rem)}
+  .manifest-photo{width:62%;margin:44px 0 0 auto}
   .manifest-foot{display:block;margin-top:44px}
 }
 
@@ -515,6 +523,22 @@ em{font-style:italic}
 .credit-mv i{font-style:italic}
 .credit-line{margin:36px 0 0;text-align:center}
 
+.status{display:flex;align-items:center;gap:10px;color:var(--ivory)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--nude);flex:none}
+.status.open i{background:#8FB996;box-shadow:0 0 0 0 rgba(143,185,150,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(143,185,150,0)}100%{box-shadow:0 0 0 0 rgba(143,185,150,0)}}
+.status b{font-weight:400}
+.ig-handle{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:var(--muted);text-decoration:none;transition:color .4s}
+.ig-handle:hover{color:var(--wine)}
+.ig-handle svg{width:16px;height:16px}
+.magnet-wrap{display:grid;justify-items:center}
+@media (max-width:980px){.magnet-wrap{justify-items:start}}
+/* o fio: linha bronze que se desenha entre as cenas */
+.procs,.about,.voices{position:relative}
+.thread{position:absolute;left:50%;top:0;width:1px;height:clamp(70px,9vw,130px);background:linear-gradient(var(--bronze),rgba(154,118,86,.25));transform-origin:top;transform:scaleY(var(--t,0))}
+.thread::after{content:"";position:absolute;left:-2.5px;bottom:-3px;width:6px;height:6px;border-radius:50%;background:var(--bronze);opacity:var(--t,0)}
+@media (max-width:980px){.thread{left:var(--gl);height:56px}}
+
 /* barra de agendar (celular) */
 .dock{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;min-height:58px;padding:0 7px 0 22px;border-radius:999px;background:rgba(245,240,233,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--wine);text-decoration:none;box-shadow:0 16px 40px -18px rgba(53,19,29,.55),inset 0 0 0 1px var(--line);transform:translateY(160%);transition:transform .7s var(--ease)}
 .dock.show{transform:none}
@@ -528,7 +552,8 @@ em{font-style:italic}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
-  .ln>span,.up,.hero-word span,.hero .fade,.foot-wm span{transform:none;opacity:1}
+  .ln>span,.up,.hero-word .ch,.hero .fade,.foot-wm span{transform:none;opacity:1}
+  .thread{transform:none}.thread::after{opacity:1}
   .mask>.m,.hero-photo .frame,.p-stage .pane.on{clip-path:none}
   .mask img,.hero-photo img{transform:none}
   .manifest-text .w,.scene-word{opacity:1}

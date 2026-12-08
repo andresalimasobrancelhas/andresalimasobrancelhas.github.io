@@ -19,9 +19,27 @@ const WHATSAPP_URL = "https://wa.me/message/VJ3YAVE7MGMOE1";
   /* ---------- dados reais ---------- */
   $$("[data-book]").forEach(a => { a.href = AGENDA_URL || WHATSAPP_URL; a.target = "_blank"; a.rel = "noopener"; });
   $("#yr").textContent = new Date().getFullYear();
-  const clock = $("#clock");
-  const tick = () => { clock.textContent = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Recife", hour: "2-digit", minute: "2-digit" }).format(new Date()); };
-  tick(); setInterval(tick, 20000);
+  /* status real do espaço: terça a sábado, 9h às 18h, no horário de Olinda */
+  const status = $("#status"), statusTxt = $("#statusTxt");
+  const dias = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+  const tick = () => {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Recife", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+    const d = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+    const m = +parts.hour * 60 + +parts.minute;
+    const workday = d >= 2 && d <= 6, open = workday && m >= 540 && m < 1080;
+    let txt;
+    if (open) txt = "Aberto agora · até 18h";
+    else if (workday && m < 540) txt = "Fechado · abre hoje às 9h";
+    else { let n = (d + 1) % 7; while (n < 2) n++; txt = `Fechado · abre ${n === (d + 1) % 7 ? "amanhã" : dias[n]} às 9h`; }
+    statusTxt.textContent = txt;
+    status.classList.toggle("open", open);
+  };
+  tick(); setInterval(tick, 60000);
+
+  /* nome da abertura: cada letra vira um <span> para entrar em sequência */
+  $$(".hero-word > span").forEach(w => {
+    w.innerHTML = [...w.textContent].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join("");
+  });
 
   /* ---------- manifesto: palavras viram <span> ---------- */
   const manifest = $("[data-words]");
@@ -109,6 +127,7 @@ const WHATSAPP_URL = "https://wa.me/message/VJ3YAVE7MGMOE1";
   const finalSec = $("#agendar"), heroImg = $("#heroImg"), hero = $(".hero");
   const rails = $$("[data-rail]"), principles = $("#principios");
   const parEls = $$("[data-par]");
+  const threads = $$(".thread");
   const tints = $$("[data-tint]");
   let curTint = "";
   let lastY = scrollY, ticking = false;
@@ -196,6 +215,12 @@ const WHATSAPP_URL = "https://wa.me/message/VJ3YAVE7MGMOE1";
       rails.forEach(r => { r.style.transform = `translate3d(${(parseFloat(r.dataset.rail) * (t * 40 - 20)).toFixed(2)}%,0,0)`; });
     }
 
+    /* o fio se desenha conforme a cena entra */
+    threads.forEach(t => {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty("--t", clamp((vh * .95 - r.top) / (r.height + vh * .35)).toFixed(3));
+    });
+
     /* fechamento: cortina */
     const fp = clamp(1 - (fr.top - vh * .15) / (vh * .7));
     finalSec.style.setProperty("--cx", ((dsk ? 5 : 3) * (1 - fp)).toFixed(2) + "%");
@@ -267,7 +292,23 @@ const WHATSAPP_URL = "https://wa.me/message/VJ3YAVE7MGMOE1";
 
   /* ---------- antes e depois ---------- */
   const cmp = $("#cmp"), range = $("input", cmp);
-  range.addEventListener("input", () => cmp.style.setProperty("--x", range.value + "%"));
+  let touched = false;
+  range.addEventListener("input", () => { touched = true; cmp.style.setProperty("--x", range.value + "%"); });
+  /* na primeira vez que aparece, a linha balança sozinha para mostrar que dá para arrastar */
+  if (!reduce) {
+    const nudge = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; nudge.disconnect();
+      const t0 = performance.now() + 500, dur = 2600;
+      (function go(t) {
+        if (touched) return;
+        const p = clamp((t - t0) / dur);
+        const x = 50 + Math.sin(p * Math.PI * 2) * 20 * (1 - p * .3) * (p < 1 ? 1 : 0);
+        cmp.style.setProperty("--x", x.toFixed(2) + "%"); range.value = x;
+        if (p < 1) requestAnimationFrame(go); else { cmp.style.setProperty("--x", "50%"); range.value = 50; }
+      })(performance.now());
+    }), { threshold: .6 });
+    nudge.observe(cmp);
+  }
 
   /* ---------- galeria ampliada ---------- */
   const shots = $$("[data-lb]");
