@@ -158,7 +158,7 @@ em{font-style:italic}
    ========================================================= */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
 .hero-word{position:absolute;z-index:1;left:0;right:0;font:400 clamp(7rem,19.5vw,22rem)/.8 var(--serif);letter-spacing:-.045em;color:var(--wine);white-space:nowrap;pointer-events:none}
-.hero-word>span{display:inline-block;overflow:hidden;padding:0 .04em .06em;margin:0 -.04em -.06em}
+.hero-word>span{display:inline-block;overflow:hidden;padding:.16em .06em .1em;margin:-.16em -.06em -.1em}
 .hero-word .ch{display:inline-block;transform:translateY(105%);transition:transform 1.5s var(--ease);transition-delay:calc(var(--base,.1s) + var(--i) * .055s)}
 .ready .hero-word .ch{transform:none}
 .hw-1{top:15vh;padding-left:var(--gl)}
