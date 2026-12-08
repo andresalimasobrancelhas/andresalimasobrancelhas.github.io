@@ -56,14 +56,14 @@ em{font-style:italic}
 
 /* ---------- revelações ---------- */
 .ln{display:block;overflow:hidden;padding:.05em 0 .12em;margin:-.05em 0 -.12em}
-.ln>span{display:inline-block;transform:translate3d(0,112%,0);transition:transform 1.4s var(--ease);transition-delay:calc(var(--d,0s) + var(--i,0) * .1s)}
+.ln>span{display:inline-block;transform:translate3d(0,112%,0);transition:transform 1.05s var(--ease);transition-delay:calc(var(--d,0s) + var(--i,0) * .08s)}
 .in .ln>span,.ln.in>span{transform:none}
-.up{opacity:0;transform:translate3d(0,26px,0);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.up{opacity:0;transform:translate3d(0,18px,0);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
 .up.in{opacity:1;transform:none}
 .mask{position:relative;overflow:hidden}
-.mask>.m{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.7s var(--ease-io);transition-delay:var(--d,0s)}
+.mask>.m{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.25s var(--ease-io);transition-delay:var(--d,0s)}
 .mask.in>.m{clip-path:inset(0 0 0 0)}
-.mask img{width:100%;height:100%;object-fit:cover;transform:scale(1.22);transition:transform 2.6s var(--ease);transition-delay:var(--d,0s)}
+.mask img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 1.9s var(--ease);transition-delay:var(--d,0s)}
 .mask.in img{transform:scale(1.03)}
 
 /* ---------- botões e links ---------- */
@@ -163,7 +163,7 @@ em{font-style:italic}
 .ready .hero-word .ch{transform:none}
 .hw-1{top:15vh;padding-left:var(--gl)}
 .hw-1{--base:.1s}
-.hw-2{bottom:9vh;text-align:right;padding-right:var(--gr);z-index:3;font-style:italic;color:var(--bronze)}
+.hw-2{bottom:9vh;text-align:right;padding-right:var(--gr);z-index:1;font-style:italic;color:var(--bronze)}
 .hw-2{--base:.45s}
 .hero-photo{position:absolute;z-index:2;left:50%;top:13vh;width:min(27vw,420px);height:70vh;translate:-50% 0}
 .hero-photo .frame{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.8s var(--ease-io) .05s}
@@ -484,7 +484,7 @@ em{font-style:italic}
 .final h2.l{text-align:right}
 .final h2 em{color:var(--champagne)}
 .final-arch{width:clamp(200px,20vw,300px);aspect-ratio:3/4.4;border-radius:999px 999px 0 0}
-.final-arch img{object-position:50% 22%}
+.final-arch img{object-position:50% 20%}
 .final-foot{display:flex;flex-direction:column;align-items:center;gap:30px;margin-top:70px;text-align:center}
 .final-foot .body{color:var(--on-dark)}
 .hours{display:flex;gap:36px;font-size:12.5px;color:var(--on-dark)}
@@ -538,6 +538,20 @@ em{font-style:italic}
 .thread{position:absolute;left:50%;top:0;width:1px;height:clamp(70px,9vw,130px);background:linear-gradient(var(--bronze),rgba(154,118,86,.25));transform-origin:top;transform:scaleY(var(--t,0))}
 .thread::after{content:"";position:absolute;left:-2.5px;bottom:-3px;width:6px;height:6px;border-radius:50%;background:var(--bronze);opacity:var(--t,0)}
 @media (max-width:980px){.thread{left:var(--gl);height:56px}}
+
+/* tratamento de cor único nas fotos editoriais (nunca nos resultados) */
+.grade{filter:saturate(.88) contrast(1.04) sepia(.07) brightness(1.01)}
+/* remoção a laser: luz abstrata, sem fingir uma foto do procedimento */
+.laser{position:absolute;inset:0;background:radial-gradient(120% 70% at 70% 40%,#5A2635 0%,var(--wine) 55%,#26101A 100%);overflow:hidden}
+.laser .beam{position:absolute;left:-10%;right:-10%;top:46%;height:1px;background:linear-gradient(90deg,transparent,var(--champagne) 30%,#FFF4EA 52%,var(--champagne) 70%,transparent);box-shadow:0 0 18px 2px rgba(216,180,158,.55),0 0 60px 8px rgba(216,180,158,.18);transform:rotate(-14deg)}
+.laser .beam::after{content:"";position:absolute;left:52%;top:-3px;width:7px;height:7px;border-radius:50%;background:#FFF4EA;box-shadow:0 0 22px 6px rgba(255,244,234,.6)}
+.laser-word{position:absolute;left:8%;bottom:7%;font:italic 400 clamp(3rem,6vw,6rem)/1 var(--serif);letter-spacing:-.03em;color:rgba(216,180,158,.85)}
+.pane.on .laser .beam{animation:sweep 1.6s var(--ease) both}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.note .yr{display:block;font:400 clamp(2rem,3vw,2.8rem)/1 var(--serif);letter-spacing:-.03em;color:var(--wine);margin-bottom:12px}
+.zoom-btn{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--on-dark);transition:color .4s}
+.zoom-btn:hover{color:var(--ivory)}
+.zoom-btn svg{width:13px;height:13px}
 
 /* barra de agendar (celular) */
 .dock{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:none;align-items:center;justify-content:space-between;min-height:58px;padding:0 7px 0 22px;border-radius:999px;background:rgba(245,240,233,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--wine);text-decoration:none;box-shadow:0 16px 40px -18px rgba(53,19,29,.55),inset 0 0 0 1px var(--line);transform:translateY(160%);transition:transform .7s var(--ease)}

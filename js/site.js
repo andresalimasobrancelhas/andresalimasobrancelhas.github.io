@@ -62,7 +62,7 @@ const WHATSAPP_URL = "https://wa.me/message/VJ3YAVE7MGMOE1";
   const start = () => { intro.classList.add("out"); document.body.classList.add("ready"); };
   if (reduce) start();
   else {
-    const t0 = performance.now(), dur = 1500;
+    const t0 = performance.now(), dur = 950;
     (function run(t) {
       const p = clamp((t - t0) / dur), k = ease(p);
       count.textContent = String(Math.round(k * 100)).padStart(2, "0");
@@ -95,7 +95,7 @@ const WHATSAPP_URL = "https://wa.me/message/VJ3YAVE7MGMOE1";
 
   /* ---------- procedimentos ---------- */
   const pList = $("#pList"), items = $$(".p-item", pList), panes = $$(".p-stage .pane");
-  const caps = ["Sobrancelhas · antes e depois", "Lábios · resultado real", "Andresa em atendimento"];
+  const caps = ["Sobrancelhas · antes e depois", "Lábios · resultado real", "Remoção a laser · em sessões"];
   const roman = ["i", "ii", "iii"];
   let activeP = -1;
   const setPane = i => {
@@ -322,6 +322,12 @@ const WHATSAPP_URL = "https://wa.me/message/VJ3YAVE7MGMOE1";
     lbCap.textContent = $(".cap-line b", shots[cur]).textContent + " · resultado real";
   };
   shots.forEach((b, i) => b.addEventListener("click", () => { cursor.classList.remove("on"); show(i); lb.showModal(); }));
+  /* ampliar o antes e depois inteiro, com a legenda dizendo o que é antes e o que é depois */
+  $$("[data-lb-src]").forEach(b => b.addEventListener("click", () => {
+    lbImg.src = b.dataset.lbSrc; lbImg.alt = b.dataset.lbCap; lbCap.textContent = b.dataset.lbCap;
+    lbImg.style.animation = "none"; void lbImg.offsetWidth; lbImg.style.animation = "";
+    lb.showModal();
+  }));
   $("#lbClose").addEventListener("click", () => lb.close());
   $("#lbPrev").addEventListener("click", () => show(cur - 1));
   $("#lbNext").addEventListener("click", () => show(cur + 1));

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400&family=Pinyon+Script&display=swap">
 <link rel="preload" as="image" href="img/andresa-espaco.jpg" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="stylesheet" href="css/site.css?v=21">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -79,7 +79,7 @@
   <div class="hero-top"><span class="tag fade" style="--d:1.1s">Micropigmentação · Olinda, PE</span></div>
   <p class="hero-word hw-1" data-depth="-14" aria-hidden="true"><span>Andresa</span></p>
   <figure class="hero-photo" data-depth="10">
-    <div class="frame"><img id="heroImg" src="img/andresa-espaco.jpg" alt="Andresa Lima no espaço dela, em frente à parede de mármore com o nome do estúdio" width="360" height="640" fetchpriority="high" decoding="async"></div>
+    <div class="frame"><img class="grade" id="heroImg" src="img/andresa-espaco.jpg" alt="Andresa Lima no espaço dela, em frente à parede de mármore com o nome do estúdio" width="360" height="640" fetchpriority="high" decoding="async"></div>
   </figure>
   <h1 class="sr">Andresa Lima, micropigmentação de sobrancelhas e lábios em Olinda</h1>
   <p class="hero-word hw-2" data-depth="-24" aria-hidden="true"><span>Lima</span></p>
@@ -100,8 +100,8 @@
     <div class="manifest-grid">
     <h2 class="manifest-text" id="t-filo" data-words>Beleza não se <span class="pill mask"><img src="img/sobrancelha-antes-depois.jpg" alt="" loading="lazy" decoding="async"></span> copia. <em>Ela se revela,</em> fio a fio, no desenho do seu rosto.</h2>
     <figure class="manifest-photo">
-      <div class="mask"><div class="m"><img data-par="0.07" src="img/resultado-natural.jpg" alt="Cliente com sobrancelhas micropigmentadas de aparência natural" width="360" height="640" loading="lazy" decoding="async"></div></div>
-      <figcaption class="up" style="--d:.3s">Resultado real · sobrancelhas fio a fio</figcaption>
+      <div class="mask"><div class="m"><img class="grade" data-par="0.07" src="img/cliente.jpg" alt="Cliente sorrindo no espaço da Andresa, usando o robe com o monograma AL" width="360" height="640" loading="lazy" decoding="async"></div></div>
+      <figcaption class="up" style="--d:.3s">Cliente no espaço, em Olinda</figcaption>
     </figure>
     </div>
     <div class="manifest-foot">
@@ -113,7 +113,7 @@
 <!-- 03 CENA: a foto cresce até tomar a tela -->
 <section class="scene" id="cena" data-tint="#F5F0E9" data-label="Fio a fio" aria-label="Fio a fio">
   <div class="scene-pin">
-    <div class="scene-img"><img src="img/andresa-atendendo.jpg" alt="Andresa Lima em atendimento, desenhando as sobrancelhas de uma cliente" width="360" height="640" loading="lazy" decoding="async"></div>
+    <div class="scene-img"><img class="grade" src="img/andresa-atendendo.jpg" alt="Andresa Lima em atendimento, desenhando as sobrancelhas de uma cliente" width="360" height="640" loading="lazy" decoding="async"></div>
     <div class="scene-words" aria-hidden="true">
       <p class="scene-word sw-1">Fio</p>
       <p class="scene-word sw-2"><em>a fio,</em></p>
@@ -163,7 +163,7 @@
           </div>
         </li>
         <li class="p-item">
-          <div class="p-thumb mask"><div class="m"><img src="img/andresa-atendendo.jpg" alt="Andresa Lima em atendimento" loading="lazy" decoding="async"></div></div>
+          <div class="p-thumb mask"><div class="m"><div class="laser" aria-hidden="true"><span class="beam"></span><span class="laser-word">Laser</span></div></div></div>
           <span class="n">iii.</span>
           <div>
             <h3 class="up"><small>Remoção</small><em>a laser</em></h3>
@@ -179,7 +179,7 @@
         <div class="p-stage-in">
           <div class="pane on"><img src="img/sobrancelha-antes-depois.jpg" alt="" loading="lazy" decoding="async"></div>
           <div class="pane"><img src="img/labial.jpg" alt="" loading="lazy" decoding="async"></div>
-          <div class="pane"><img src="img/andresa-atendendo.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="pane"><div class="laser" aria-hidden="true"><span class="beam"></span><span class="laser-word">Laser</span></div></div>
           <div class="cap"><span id="paneCap">Sobrancelhas · antes e depois</span><span id="paneIdx">i / iii</span></div>
         </div>
       </div>
@@ -210,7 +210,7 @@
           <div class="bar"><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
           <input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar o antes e o depois das sobrancelhas">
         </div>
-        <p class="cap-line"><b>Sobrancelhas</b><span>antes e depois</span></p>
+        <p class="cap-line"><b>Sobrancelhas</b><button class="zoom-btn" data-lb-src="img/sobrancelha-antes-depois.jpg" data-lb-cap="Sobrancelhas · antes (em cima) e depois (embaixo)">Ampliar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></p>
       </div>
 
       <div class="h-mob-row">
@@ -257,14 +257,14 @@
     </div>
     <div class="about-photos">
       <span class="ap-line" aria-hidden="true"></span>
-      <div class="ap-1 mask"><div class="m"><img data-par="0.06" src="img/premiacao.jpg" alt="Andresa Lima com o troféu de Destaque Nacional, entre flores brancas" width="640" height="640" loading="lazy" decoding="async"></div></div>
+      <div class="ap-1 mask"><div class="m"><img class="grade" data-par="0.06" src="img/premiacao.jpg" alt="Andresa Lima com o troféu de Destaque Nacional, entre flores brancas" width="640" height="640" loading="lazy" decoding="async"></div></div>
       <div class="ap-2 mask" style="--d:.3s"><div class="m"><img src="img/trofeu.jpg" alt="Troféu de Destaque Nacional 2022 em Micropigmentação do PMU Brazil Congress" width="640" height="640" loading="lazy" decoding="async"></div></div>
       <p class="ap-cap up" style="--d:.4s">Destaque Nacional em Micropigmentação, PMU Brazil Congress 2022.</p>
     </div>
     <div class="notes">
-      <div class="note up"><h3>Formação</h3><p>Micropigmentadora desde 2018, com certificação internacional Phibrows.</p></div>
-      <div class="note up" style="--d:.08s"><h3>Reconhecimento</h3><p>Destaque Nacional em Micropigmentação no PMU Brazil Congress, em 2022.</p></div>
-      <div class="note up" style="--d:.16s"><h3>O espaço</h3><p>Em Olinda, com hora marcada de terça a sábado e vários serviços para você sair pronta.</p></div>
+      <div class="note up"><span class="yr">2018</span><h3>Formação</h3><p>Micropigmentadora desde 2018, com certificação internacional Phibrows.</p></div>
+      <div class="note up" style="--d:.08s"><span class="yr">2022</span><h3>Reconhecimento</h3><p>Destaque Nacional em Micropigmentação no PMU Brazil Congress, em 2022.</p></div>
+      <div class="note up" style="--d:.16s"><span class="yr">Hoje</span><h3>O espaço</h3><p>Em Olinda, com hora marcada de terça a sábado e vários serviços para você sair pronta.</p></div>
     </div>
   </div>
 </section>
@@ -311,7 +311,7 @@
   <div class="wrap">
     <div class="final-grid">
       <h2 class="l lines" id="t-final"><span class="ln"><span>Pronta</span></span><span class="ln"><span style="--i:1">para</span></span></h2>
-      <div class="final-arch mask"><div class="m"><img data-par="0.05" src="img/cliente.jpg" alt="Cliente sorrindo no espaço, usando o robe com o monograma AL" width="361" height="640" loading="lazy" decoding="async"></div></div>
+      <div class="final-arch mask"><div class="m"><img class="grade" data-par="0.05" src="img/andresa-espaco.jpg" alt="Andresa Lima sorrindo no espaço dela" width="361" height="640" loading="lazy" decoding="async"></div></div>
       <h2 class="lines" aria-hidden="true" style="--d:.15s"><span class="ln"><span><em>se</em></span></span><span class="ln"><span style="--i:1"><em>reconhecer?</em></span></span></h2>
     </div>
     <div class="final-foot">
@@ -348,6 +348,6 @@
   <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
 </a>
 
-<script src="js/site.js?v=20" defer></script>
+<script src="js/site.js?v=21" defer></script>
 </body>
 </html>
